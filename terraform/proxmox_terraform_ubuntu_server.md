@@ -25,6 +25,9 @@ source /etc/network/interfaces.d/*
 ```shell script
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ssh root@127.0.0.1
+
+ssh-keygen -t ed25519 -C "$(whoami)@$(hostname)" -q -N ""
+# ssh-keygen -t rsa -b 4096 -C "$(whoami)@$(hostname)" -q -N ""
 ```
 
 ## Setup APT
