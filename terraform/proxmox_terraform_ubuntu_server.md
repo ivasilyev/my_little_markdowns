@@ -159,6 +159,10 @@ terraform {
       source  = "bpg/proxmox"
       version = ">= 0.70.0"
     }
+    cloudinit = {
+      source  = "hashicorp/cloudinit"
+      version = ">= 2.3.0"
+    }
   }
 }
 
@@ -206,6 +210,35 @@ resource "proxmox_download_file" "ubuntu_cloud_image" {
   file_name    = "resolute-server-cloudimg-amd64.qcow2"  # Rename img to qcow2
 }
 
+# Create cloud-init config
+data "cloudinit_config" "user_data" {
+  gzip          = false
+  base64_encode = false
+
+  part {
+    content_type = "text/cloud-config"
+    content      = <<-EOF
+      #cloud-config
+      hostname: ubuntu-srv-01
+      fqdn: ubuntu-srv-01.cluster
+      manage_etc_hosts: true
+      preserve_hostname: false
+
+      package_update: true
+      packages:
+        - qemu-guest-agent
+      runcmd:
+        - systemctl enable --now qemu-guest-agent
+      users:
+        - name: user
+          sudo: ALL=(ALL) NOPASSWD:ALL
+          shell: /bin/bash
+          ssh_authorized_keys:
+            - file("${HOME}/.ssh/id_rsa.pub")
+    EOF
+  }
+}
+
 # Create Cloud-Init конфиг to install and run QEMU Guest Agent
 resource "proxmox_virtual_environment_file" "cloud_init_user_data" {
   content_type = "snippets"
@@ -214,14 +247,7 @@ resource "proxmox_virtual_environment_file" "cloud_init_user_data" {
 
   source_raw {
     file_name = "ubuntu-cloud-init.yaml"
-    data      = <<-EOF
-      #cloud-config
-      package_update: true
-      packages:
-        - qemu-guest-agent
-      runcmd:
-        - systemctl enable --now qemu-guest-agent
-    EOF
+    data      = data.cloudinit_config.user_data.rendered
   }
 }
 
@@ -289,7 +315,7 @@ output "vm_ipv4_address" {
 EOF
 
 # terraform destroy -refresh=false
-# terraform init
+# terraform init --upgrade
 terraform plan
 
 TF_LOG=DEBUG \
