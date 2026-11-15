@@ -164,7 +164,7 @@ terraform {
 
 provider "proxmox" {
   endpoint  = "https://${HOST_IP}:8006"
-  api_token = "${USER_NAME}!${TERRAFORM_TOKEN_NAME}=${TERRAFORM_API_TOKEN}"
+  api_token = "${TERRAFORM_USER_NAME}!${TERRAFORM_TOKEN_NAME}=${TERRAFORM_API_TOKEN}"
   insecure  = true
 
   ssh {
@@ -199,10 +199,11 @@ locals {
 
 # Get Ubuntu 26.04 Cloud Image
 resource "proxmox_download_file" "ubuntu_cloud_image" {
-  content_type = "iso"
+  content_type = "import"
   datastore_id = local.iso_datastores[0]
   node_name    = "$(hostname)"
-  url          = "https://releases.ubuntu.com/26.04.1/ubuntu-26.04.1-live-server-amd64.iso"
+  url          = "https://cloud-images.ubuntu.com/resolute/current/resolute-server-cloudimg-amd64.img"
+  file_name    = "resolute-server-cloudimg-amd64.qcow2"  # Rename img to qcow2
 }
 
 # Create Cloud-Init конфиг to install and run QEMU Guest Agent
@@ -246,7 +247,7 @@ resource "proxmox_virtual_environment_vm" "ubuntu_server" {
 
   disk {
     datastore_id = "local-lvm"
-    file_id      = proxmox_download_file.ubuntu_cloud_image.id
+    import_from  = proxmox_download_file.ubuntu_cloud_image.id
     interface    = "virtio0"
     size         = 20
     discard      = "on"
@@ -282,12 +283,13 @@ resource "proxmox_virtual_environment_vm" "ubuntu_server" {
 # Print DHCP IP after terraform apply
 output "vm_ipv4_address" {
   description = "DHCP IP"
-  value       = proxmox_virtual_environment_vm.ubuntu_server.ipv4_addresses[1][0]
+  value = try(proxmox_virtual_environment_vm.ubuntu_server.ipv4_addresses[1][0], "IP not assigned yet")
 }
 
 EOF
 
-terraform init
+# terraform destroy -refresh=false
+# terraform init
 terraform plan
 
 TF_LOG=DEBUG \
