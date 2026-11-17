@@ -12,27 +12,39 @@ Open CMD window and press `Ctrl + Shift + Enter`
 
 ## Process Manager
 
-`taskmgr`
+```shell script
+taskmgr
+```
 
 ## Performance monitor with tabular view 
 
-`perfmon /res`
+```shell script
+perfmon /res
+```
 
 ## Updater
 
-`wuauclt /updatenow`
+```shell script
+wuauclt /updatenow
+```
 
 ## System Configurator
 
-`msconfig`
+```shell script
+msconfig
+```
 
 ## File Explorer
 
-`explorer`
+```shell script
+explorer
+```
 
 ## Calculator
 
-`calc`
+```shell script
+calc
+```
 
 ## Control Panel tools
 
@@ -44,43 +56,63 @@ C:\Windows\System32\control.exe
 
 ### Disk Manager
 
-`diskmgmt.msc`
+```shell script
+diskmgmt.msc
+```
 
 ### Service Manager
 
-`services.msc`
+```shell script
+services.msc
+```
 
 ### Device Manager
 
-`devmgmt.msc`
+```shell script
+devmgmt.msc
+```
 
 ### Computer Manager
 
-`compmgmt.msc`
+```shell script
+compmgmt.msc
+```
 
 ### Local Users and Groups
 
-`lusrmgr.msc`
+```shell script
+lusrmgr.msc
+```
 
 ### Group Policy 
 
-`gpedit.msc`
+```shell script
+gpedit.msc
+```
 
 ### Local security settings
 
-`secpol.msc`
+```shell script
+secpol.msc
+```
 
 ### Task Scheduler
 
-`taskschd.msc`
+```shell script
+taskschd.msc
+```
 
 ### Shared Folders
 
-`fsmgmt.msc`
+```shell script
+fsmgmt.msc
+```
 
 ### Windows event viewer
 
-`eventvwr.msc`
+```shell script
+eventvwr.msc
+```
 
 ## `Rundll32` commands
 
@@ -92,30 +124,44 @@ C:\Windows\System32\rundll32.exe
 
 ### Power Options
 
-`rundll32 Shell32.dll,Control_RunDLL powercfg.cpl`
+```shell script
+rundll32 Shell32.dll,Control_RunDLL powercfg.cpl
+```
 
 ### Program Manager
 
-`runDll32 shell32.dll,Control_RunDLL appwiz.cpl,,0`
+```shell script
+runDll32 shell32.dll,Control_RunDLL appwiz.cpl,,0
+```
 
 ### Network Connections
 
-`rundll32 shell32.dll,Control_RunDLL ncpa.cpl`
+```shell script
+rundll32 shell32.dll,Control_RunDLL ncpa.cpl
+```
 
 ### Network credentials editor
 
-`rundll32 keymgr.dll, KRShowKeyMgr`
+```shell script
+rundll32 keymgr.dll, KRShowKeyMgr
+```
 
 ### User environment variables editor
 
-`rundll32 sysdm.cpl,EditEnvironmentVariables`
+```shell script
+rundll32 sysdm.cpl,EditEnvironmentVariables
+```
 
 ### User Manager
 
-`rundll32 shell32.dll,Control_RunDLL nusrmgr.cpl`
+```shell script
+rundll32 shell32.dll,Control_RunDLL nusrmgr.cpl
+```
 
 ## Windows 10+ URIs
 
 ### Call Windows Defender GUI
 
-`start windowsdefender:`
+```shell script
+start windowsdefender:
+```
