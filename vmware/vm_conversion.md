@@ -10,6 +10,7 @@ Use **Cygwin** or **Git Bash**.
 
 ```shell script
 # For Windows use Cygwin
+cat /proc/partitions
 
 ls -la "/dev/"
 

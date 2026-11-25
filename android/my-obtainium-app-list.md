@@ -23,5 +23,6 @@
 ## [Simple Calendar](https://github.com/SimpleMobileTools/Simple-Calendar)
 ## [Simple File Manager](https://github.com/SimpleMobileTools/Simple-File-Manager)
 ## [Simple Gallery](https://github.com/SimpleMobileTools/Simple-Gallery)
+## [Simple QR](https://github.com/tomfong/simple-qr)
 ## [SplitApkInstaller](https://github.com/Aefyr/SAI)
 ## [Termux](https://github.com/termux/termux-app)

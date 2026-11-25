@@ -11,7 +11,7 @@ export TOOL_DIR="/opt/${TOOL_NAME}/"
 export TOOL_DATA_DIR="/var/opt/${TOOL_NAME}/"
 export TOOL_SCRIPT="${TOOL_DIR}${TOOL_NAME}.sh"
 export TOOL_SERVICE="/etc/systemd/system/${TOOL_NAME}.service"
-export IMG="ghcr.io/suwayomi/tachidesk:v2.2.2141"
+export IMG="ghcr.io/suwayomi/suwayomi-server:v2.4.2366"
 
 echo Create directories
 sudo rm \
