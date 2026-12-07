@@ -1,6 +1,9 @@
 # Tweak a `*.vmx` file directly
 
 ```
+# Relax USB restrictions
+usb.restrictions.defaultAllow = "TRUE"
+
 # Add disk UUUD support
 disk.EnableUUID = "TRUE"
 
