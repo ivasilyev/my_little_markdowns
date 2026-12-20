@@ -68,3 +68,5 @@ wm size 1152x864
 wm density 240
 wm overscan reset
 ```
+
+# Disable screen shutdown while charging
